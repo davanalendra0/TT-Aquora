@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AQUORA — botol minum reusable dengan desain timeless untuk menemani aktivitas sehari-hari.">
+  <meta name="theme-color" content="#173b32">
+  <title>AQUORA — Hydrate Better, Live Better</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#173b32',
+            moss: '#718a72',
+            sage: '#dce6d8',
+            cream: '#f7f6f0',
+            ink: '#25342e'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Manrope', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 18px 55px rgba(23,59,50,.10)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Fokus keyboard */
+    :where(a, button):focus-visible {
+      outline: 2px solid #718a72;
+      outline-offset: 4px;
+    }
+
+    /* Underline animasi navigasi */
+    .nav-list a {
+      position: relative;
+    }
+    .nav-list a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -7px;
+      height: 1px;
+      background: #718a72;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+    .nav-list a:hover::after,
+    .nav-list a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Interaksi kartu & media */
+    .card-lift,
+    .award-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 38px rgba(23, 59, 50, 0.12);
+    }
+    .card-lift .card-media,
+    .story-media img {
+      transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s ease;
+    }
+    .card-lift:hover .card-media {
+      transform: scale(1.055);
+      filter: saturate(1.06);
+    }
+    .story-media:hover img {
+      transform: scale(1.035);
+    }
+
+    .card-lift .card-icon,
+    .award-card .card-icon {
+      transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+    .card-lift:hover .card-icon {
+      transform: rotate(-7deg) scale(1.08);
+      background: #173b32;
+      color: #ffffff;
+    }
+    .award-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(220, 230, 216, 0.65);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.12);
+    }
+    .award-card:hover .card-icon {
+      transform: translateY(-3px) rotate(6deg);
+      background: rgba(220, 230, 216, 0.18);
+    }
+
+    /* Tombol & elemen mengambang */
+    .btn-lift,
+    .float-btn {
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(23, 59, 50, 0.16);
+    }
+    .float-btn:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 13px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-cream font-sans text-ink antialiased">
+  <div role="region" aria-label="Informasi promo" class="bg-forest px-4 py-2 text-center text-[11px] tracking-[.18em] text-white sm:text-xs">
+    FREE SHIPPING FOR ORDERS OVER RP500.000
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-forest/10 bg-cream/95 backdrop-blur">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Navigasi utama">
+      <a href="#home" class="font-display text-2xl font-extrabold tracking-[.18em] text-forest">
+        AQUORA<span class="text-moss" aria-hidden="true">.</span>
+      </a>
+
+      <ul class="nav-list hidden items-center gap-9 text-sm font-semibold text-ink/75 md:flex">
+        <li><a class="transition hover:text-moss" href="#benefits">Keunggulan</a></li>
+        <li><a class="transition hover:text-moss" href="#products">Produk</a></li>
+        <li><a class="transition hover:text-moss" href="#story">Cerita Kami</a></li>
+        <li><a class="transition hover:text-moss" href="#awards">Pencapaian</a></li>
+      </ul>
+
+      <a href="#products" class="hidden rounded-full bg-forest px-6 py-3 text-xs font-bold tracking-wider text-white transition hover:bg-moss sm:inline-flex">
+        BELANJA SEKARANG <span aria-hidden="true" class="ml-2">↗</span>
+      </a>
+
+      <button type="button" aria-label="Buka menu navigasi (tampilan statis)" class="grid h-10 w-10 place-items-center rounded-full border border-forest/20 text-forest md:hidden">
+        <span class="text-xl leading-none" aria-hidden="true">☰</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" aria-labelledby="hero-heading" class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 md:grid-cols-2 md:gap-12 lg:px-8 lg:py-24">
+      <div class="order-2 md:order-1">
+        <p class="mb-5 text-[11px] font-bold uppercase tracking-[.28em] text-moss">Everyday essentials, thoughtfully made</p>
+        <h1 id="hero-heading" class="max-w-xl font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-forest sm:text-5xl lg:text-6xl">
+          Bawa kebiasaan baik, <span class="italic text-moss">ke mana pun.</span>
+        </h1>
+        <p class="mt-6 max-w-lg text-sm leading-7 text-ink/65 sm:text-base">
+          Temani setiap langkah dengan botol minum yang dirancang untuk hidup aktif. Lebih praktis, lebih personal, dan lebih mindful setiap hari.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#products" class="btn-lift rounded-full bg-forest px-7 py-4 text-xs font-bold tracking-wider text-white shadow-soft hover:bg-moss">
+            TEMUKAN BOTOLMU <span aria-hidden="true" class="ml-2">↗</span>
+          </a>
+          <a href="#story" class="text-xs font-bold tracking-wider text-forest underline decoration-moss underline-offset-8">
+            KENALI AQUORA
+          </a>
+        </div>
+
+        <dl class="mt-10 flex items-center gap-5 border-t border-forest/10 pt-6">
+          <div>
+            <dt class="order-2 mt-1 text-[10px] uppercase tracking-widest text-ink/50">Kesegaran terjaga*</dt>
+            <dd class="font-display text-2xl font-extrabold text-forest">24<span class="text-moss">h</span></dd>
+          </div>
+          <div class="h-10 w-px bg-forest/15" aria-hidden="true"></div>
+          <div>
+            <dt class="order-2 mt-1 text-[10px] uppercase tracking-widest text-ink/50">Material pilihan*</dt>
+            <dd class="font-display text-2xl font-extrabold text-forest">BPA<span class="text-moss">-</span>Free</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="relative order-1 mx-auto w-full max-w-lg md:order-2">
+        <div class="absolute -right-3 top-5 h-4/5 w-4/5 rounded-[48%] bg-sage sm:-right-5" aria-hidden="true"></div>
+        <img
+          src="https://myequa.com/cdn/shop/files/EQUA_Timeless_matcha_DW-600_LIFESTYLE_01.jpg?v=1722258650&width=1780"
+          alt="Botol minum reusable warna sage dalam suasana lifestyle minimalis"
+          class="relative z-10 h-[360px] w-full rounded-[2rem] object-cover shadow-soft sm:h-[480px]"
+        >
+        <figcaption class="absolute -bottom-5 left-4 z-20 rounded-2xl bg-white px-5 py-4 shadow-soft sm:left-[-2rem]">
+          <p class="text-[10px] font-bold uppercase tracking-[.2em] text-moss">Designed for daily rituals</p>
+          <p class="mt-1 font-display text-lg font-bold text-forest">Small steps. Better days.</p>
+        </figcaption>
+        <span class="absolute right-4 top-4 z-20 rounded-full bg-cream/90 px-4 py-2 text-[10px] font-bold tracking-widest text-forest">
+          01 / AQUORA
+        </span>
+      </figure>
+    </section>
+
+    <!-- Manfaat utama -->
+    <section id="benefits" aria-labelledby="benefits-heading" class="bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto mb-10 max-w-xl text-center">
+          <p class="text-[10px] font-bold uppercase tracking-[.25em] text-moss">Made for your everyday</p>
+          <h2 id="benefits-heading" class="mt-3 font-display text-3xl font-extrabold text-forest sm:text-4xl">Lebih dari sekadar botol.</h2>
+          <p class="mt-3 text-sm leading-6 text-ink/60">Detail sederhana yang membuat rutinitas minum terasa lebih menyenangkan.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <article class="card-lift rounded-2xl bg-cream p-5 text-center sm:p-7">
+            <span class="card-icon mx-auto grid h-12 w-12 place-items-center rounded-full bg-sage text-xl text-forest" aria-hidden="true">◷</span>
+            <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Insulated</h3>
+            <p class="mt-2 text-xs leading-5 text-ink/60">Menjaga suhu minuman lebih lama.</p>
+          </article>
+          <article class="card-lift rounded-2xl bg-cream p-5 text-center sm:p-7">
+            <span class="card-icon mx-auto grid h-12 w-12 place-items-center rounded-full bg-sage text-xl text-forest" aria-hidden="true">✳</span>
+            <h3 class="mt-4 font-display text-sm font-extrabold text-forest">BPA Free</h3>
+            <p class="mt-2 text-xs leading-5 text-ink/60">Material pilihan untuk penggunaan harian.</p>
+          </article>
+          <article class="card-lift rounded-2xl bg-cream p-5 text-center sm:p-7">
+            <span class="card-icon mx-auto grid h-12 w-12 place-items-center rounded-full bg-sage text-xl text-forest" aria-hidden="true">⌁</span>
+            <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Leak Resistant</h3>
+            <p class="mt-2 text-xs leading-5 text-ink/60">Tutup rapat untuk menemani mobilitas.</p>
+          </article>
+          <article class="card-lift rounded-2xl bg-cream p-5 text-center sm:p-7">
+            <span class="card-icon mx-auto grid h-12 w-12 place-items-center rounded-full bg-sage text-xl text-forest" aria-hidden="true">↻</span>
+            <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Reusable</h3>
+            <p class="mt-2 text-xs leading-5 text-ink/60">Pilihan pakai ulang untuk keseharian.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan produk -->
+    <section id="product-advantages" aria-labelledby="advantages-heading" class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
+      <div class="mx-auto mb-10 max-w-xl text-center">
+        <p class="text-[10px] font-bold uppercase tracking-[.25em] text-moss">The AQUORA difference</p>
+        <h2 id="advantages-heading" class="mt-3 font-display text-3xl font-extrabold text-forest sm:text-4xl">Dirancang untuk gaya hidupmu.</h2>
+        <p class="mt-3 text-sm leading-6 text-ink/60">Temukan detail yang membuat setiap botol AQUORA nyaman diandalkan, setiap hari.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+        <article class="card-lift rounded-2xl border border-forest/10 bg-white p-5 text-center shadow-soft sm:p-7">
+          <span class="card-icon mx-auto grid h-14 w-14 place-items-center rounded-full bg-sage text-2xl text-forest" aria-hidden="true">◉</span>
+          <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Banyak Pilihan Warna</h3>
+          <p class="mt-2 text-xs leading-5 text-ink/60">Pilihan warna natural yang mudah dipadukan dengan gayamu.</p>
+        </article>
+        <article class="card-lift rounded-2xl border border-forest/10 bg-white p-5 text-center shadow-soft sm:p-7">
+          <span class="card-icon mx-auto grid h-14 w-14 place-items-center rounded-full bg-sage text-2xl text-forest" aria-hidden="true">↕</span>
+          <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Berbagai Ukuran</h3>
+          <p class="mt-2 text-xs leading-5 text-ink/60">Pilih kapasitas yang pas untuk aktivitas dan kebutuhan hidrasi.</p>
+        </article>
+        <article class="card-lift rounded-2xl border border-forest/10 bg-white p-5 text-center shadow-soft sm:p-7">
+          <span class="card-icon mx-auto grid h-14 w-14 place-items-center rounded-full bg-sage text-2xl text-forest" aria-hidden="true">✦</span>
+          <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Kuat &amp; Tahan Lama</h3>
+          <p class="mt-2 text-xs leading-5 text-ink/60">Material pilihan dan konstruksi kokoh untuk menemani rutinitas.</p>
+        </article>
+        <article class="card-lift rounded-2xl border border-forest/10 bg-white p-5 text-center shadow-soft sm:p-7">
+          <span class="card-icon mx-auto grid h-14 w-14 place-items-center rounded-full bg-sage text-2xl text-forest" aria-hidden="true">✓</span>
+          <h3 class="mt-4 font-display text-sm font-extrabold text-forest">Garansi 1 Tahun</h3>
+          <p class="mt-2 text-xs leading-5 text-ink/60">Dukungan garansi untuk memberikan rasa nyaman saat memilih.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Katalog produk -->
+    <section id="products" aria-labelledby="products-heading" class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[.25em] text-moss">Find your everyday companion</p>
+          <h2 id="products-heading" class="mt-3 font-display text-3xl font-extrabold text-forest sm:text-4xl">Pilihan untuk setiap cerita.</h2>
+        </div>
+        <a href="#products" class="w-fit text-xs font-bold tracking-wider text-forest underline decoration-moss underline-offset-8">
+          LIHAT SEMUA PRODUK <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="mt-9 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+        <article class="card-lift">
+          <figure>
+            <div class="relative overflow-hidden rounded-2xl bg-sage">
+              <span class="absolute left-3 top-3 z-10 rounded-full bg-white px-3 py-1.5 text-[9px] font-bold tracking-widest text-forest">BEST SELLER</span>
+              <img
+                src="https://cdn11.bigcommerce.com/s-0esxpuxvq8/images/stencil/1280x1280/products/90495/349955/natural-life-750ml-bottle-green-11__91852.1720426766.jpg?c=1"
+                alt="AQUORA Daily Bottle warna sage"
+                loading="lazy"
+                class="card-media h-52 w-full object-cover sm:h-72"
+              >
+            </div>
+            <figcaption class="flex items-start justify-between gap-2 pt-4">
+              <div>
+                <h3 class="font-display text-sm font-extrabold text-forest sm:text-base">Daily Bottle</h3>
+                <p class="mt-1 text-xs text-ink/55">750 ml · Sage</p>
+              </div>
+              <p class="text-xs font-bold text-forest sm:text-sm">Rp189.000</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="card-lift">
+          <figure>
+            <div class="overflow-hidden rounded-2xl bg-sage">
+              <img
+                src="https://hanaturally.co.nz/cdn/shop/files/Ha-Naturally-Products-Porter-Driss-Insulated-Stainless-Steel-Water-Bottle.jpg?v=1702524068&width=1445"
+                alt="AQUORA Pure Flask warna olive"
+                loading="lazy"
+                class="card-media h-52 w-full object-cover sm:h-72"
+              >
+            </div>
+            <figcaption class="flex items-start justify-between gap-2 pt-4">
+              <div>
+                <h3 class="font-display text-sm font-extrabold text-forest sm:text-base">Pure Flask</h3>
+                <p class="mt-1 text-xs text-ink/55">600 ml · Olive</p>
+              </div>
+              <p class="text-xs font-bold text-forest sm:text-sm">Rp219.000</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="card-lift col-span-2 md:col-span-1">
+          <figure>
+            <div class="overflow-hidden rounded-2xl bg-sage">
+              <img
+                src="https://clickpresshub.com/cdn/shop/files/UX1_be062691-cc72-411e-914e-5008941437e8.jpg?v=1736642739&width=1445"
+                alt="AQUORA Active Bottle untuk aktivitas olahraga"
+                loading="lazy"
+                class="card-media h-52 w-full object-cover sm:h-72"
+              >
+            </div>
+            <figcaption class="flex items-start justify-between gap-2 pt-4">
+              <div>
+                <h3 class="font-display text-sm font-extrabold text-forest sm:text-base">Active Bottle</h3>
+                <p class="mt-1 text-xs text-ink/55">1.000 ml · Mint</p>
+              </div>
+              <p class="text-xs font-bold text-forest sm:text-sm">Rp239.000</p>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <p class="mt-5 text-[10px] leading-5 text-ink/45">*Nama, harga, dan spesifikasi produk merupakan konten simulasi untuk proyek portofolio.</p>
+    </section>
+
+    <!-- Cerita brand -->
+    <section id="story" aria-labelledby="story-heading" class="bg-sage/70 py-16 sm:py-20">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 lg:px-8">
+        <figure class="story-media overflow-hidden rounded-[2rem]">
+          <img
+            src="https://yourreformer.com.au/cdn/shop/files/Lifestyle_chain_shoot_2048x204811_b1ec0e69-c2cd-42b1-bdca-b05b3168edfb.jpg?v=1721873360"
+            alt="Botol minum menemani aktivitas sehari-hari"
+            loading="lazy"
+            class="h-[320px] w-full object-cover sm:h-[430px]"
+          >
+        </figure>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[.25em] text-moss">Our little philosophy</p>
+          <h2 id="story-heading" class="mt-3 font-display text-3xl font-extrabold leading-tight text-forest sm:text-4xl">
+            Kebiasaan baik dimulai dari hal sederhana.
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-ink/70">
+            Kami percaya rutinitas yang lebih baik tidak harus dimulai dengan perubahan besar. Membawa botol minum sendiri adalah satu langkah kecil untuk lebih sadar akan kebutuhan diri dan mengurangi ketergantungan pada kemasan sekali pakai.
+          </p>
+          <a href="#products" class="mt-7 inline-flex rounded-full border border-forest px-6 py-3 text-xs font-bold tracking-wider text-forest transition hover:bg-forest hover:text-white">
+            MULAI LANGKAH KECIL <span aria-hidden="true" class="ml-1">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pencapaian -->
+    <section id="awards" aria-labelledby="awards-heading" class="bg-forest py-14 text-white sm:py-16">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="text-center">
+          <p class="text-[10px] font-bold uppercase tracking-[.25em] text-sage/70">AQUORA recognition</p>
+          <h2 id="awards-heading" class="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Penghargaan &amp; Apresiasi.</h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/60">
+            Komitmen kecil yang menjadi bagian dari perjalanan AQUORA dalam menghadirkan teman minum sehari-hari.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-4 text-center sm:grid-cols-3">
+          <article class="award-card rounded-2xl border border-white/15 bg-white/5 px-5 py-7">
+            <span class="card-icon mx-auto grid h-16 w-16 place-items-center rounded-full border border-sage/40 bg-sage/10 text-3xl text-sage" aria-hidden="true">✧</span>
+            <p class="mt-4 text-[9px] font-bold uppercase tracking-[.18em] text-sage/70">Design concept</p>
+            <h3 class="mt-2 text-sm font-bold">Thoughtful Design</h3>
+            <p class="mt-2 text-xs leading-5 text-white/60">Apresiasi untuk desain fungsional yang simpel dan timeless.</p>
+          </article>
+          <article class="award-card rounded-2xl border border-white/15 bg-white/5 px-5 py-7">
+            <span class="card-icon mx-auto grid h-16 w-16 place-items-center rounded-full border border-sage/40 bg-sage/10 text-3xl text-sage" aria-hidden="true">♧</span>
+            <p class="mt-4 text-[9px] font-bold uppercase tracking-[.18em] text-sage/70">Lifestyle concept</p>
+            <h3 class="mt-2 text-sm font-bold">Mindful Living</h3>
+            <p class="mt-2 text-xs leading-5 text-white/60">Semangat membangun kebiasaan pakai ulang dalam keseharian.</p>
+          </article>
+          <article class="award-card rounded-2xl border border-white/15 bg-white/5 px-5 py-7">
+            <span class="card-icon mx-auto grid h-16 w-16 place-items-center rounded-full border border-sage/40 bg-sage/10 text-3xl text-sage" aria-hidden="true">★</span>
+            <p class="mt-4 text-[9px] font-bold uppercase tracking-[.18em] text-sage/70">Collection concept</p>
+            <h3 class="mt-2 text-sm font-bold">Everyday Essential</h3>
+            <p class="mt-2 text-xs leading-5 text-white/60">Dirancang untuk menemani berbagai momen dan aktivitas.</p>
+          </article>
+        </div>
+
+        <p class="mt-5 text-center text-[10px] text-white/40">*Visual dan kategori apresiasi merupakan konsep ilustratif untuk brand fiktif AQUORA.</p>
+      </div>
+    </section>
+
+    <!-- Kanal belanja -->
+    <section aria-labelledby="channels-heading" class="mx-auto max-w-7xl px-5 py-14 text-center sm:py-16 lg:px-8">
+      <p class="text-[10px] font-bold uppercase tracking-[.25em] text-moss">Find us online</p>
+      <h2 id="channels-heading" class="mt-3 font-display text-2xl font-extrabold text-forest sm:text-3xl">Temukan AQUORA di sini.</h2>
+      <ul class="mt-7 flex flex-wrap justify-center gap-3">
+        <li><a href="https://www.tokopedia.com/" target="_blank" rel="noopener noreferrer" class="btn-lift inline-block rounded-full bg-forest px-6 py-3 text-xs font-bold text-white hover:bg-moss">Tokopedia <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://shopee.co.id/" target="_blank" rel="noopener noreferrer" class="btn-lift inline-block rounded-full bg-forest px-6 py-3 text-xs font-bold text-white hover:bg-moss">Shopee <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.lazada.co.id/" target="_blank" rel="noopener noreferrer" class="btn-lift inline-block rounded-full bg-forest px-6 py-3 text-xs font-bold text-white hover:bg-moss">Lazada <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="btn-lift inline-block rounded-full bg-forest px-6 py-3 text-xs font-bold text-white hover:bg-moss">TikTok Shop <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="bg-[#102d26] text-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <a href="#home" class="font-display text-2xl font-extrabold tracking-[.18em]">
+          AQUORA<span class="text-sage" aria-hidden="true">.</span>
+        </a>
+        <p class="mt-4 max-w-xs text-xs leading-6 text-white/55">
+          Everyday essentials for a more mindful routine. Hydrate better, live better.
+        </p>
+      </div>
+
+      <nav aria-label="Jelajahi AQUORA">
+        <p class="text-xs font-bold uppercase tracking-widest text-sage">Jelajahi</p>
+        <ul class="mt-4 space-y-3 text-xs text-white/60">
+          <li><a class="transition hover:text-sage" href="#benefits">Keunggulan</a></li>
+          <li><a class="transition hover:text-sage" href="#products">Koleksi Produk</a></li>
+          <li><a class="transition hover:text-sage" href="#story">Cerita Kami</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Bantuan pelanggan">
+        <p class="text-xs font-bold uppercase tracking-widest text-sage">Bantuan</p>
+        <ul class="mt-4 space-y-3 text-xs text-white/60">
+          <li><a class="transition hover:text-sage" href="#footer-legal">FAQ</a></li>
+          <li><a class="transition hover:text-sage" href="#footer-legal">Pengiriman</a></li>
+          <li><a class="transition hover:text-sage" href="#footer-legal">Kebijakan Privasi</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-sage">Hubungi Kami</p>
+        <address class="mt-4 not-italic text-xs leading-6 text-white/60">
+          <a class="transition hover:text-sage" href="mailto:hello@aquora.example">hello@aquora.example</a><br>
+          Bandung, Indonesia
+        </address>
+        <p class="mt-3 text-xs text-white/60">Instagram · Pinterest · TikTok</p>
+      </div>
+    </div>
+
+    <div id="footer-legal" class="border-t border-white/10 px-5 py-5 text-center text-[10px] tracking-wider text-white/40">
+      © 2026 AQUORA STUDIO. FICTIONAL BRAND — MADE FOR PORTFOLIO.
+    </div>
+  </footer>
+
+  <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AQUORA (tampilan demo)" class="float-btn fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#287b55] text-xl text-white shadow-lg">
+    <span aria-hidden="true">✆</span>
+  </a>
+  <a href="#home" aria-label="Kembali ke atas" class="float-btn fixed bottom-20 right-5 z-30 grid h-10 w-10 place-items-center rounded-full bg-white text-lg text-forest shadow-lg">
+    <span aria-hidden="true">↑</span>
+  </a>
+</body>
+</html>
